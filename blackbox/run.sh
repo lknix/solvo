@@ -7,8 +7,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-# Playwright 1.64.0's browsers (same builds as our 1.64.1), pinned by digest; image built 2026-10-08.
-IMAGE=mcr.microsoft.com/playwright@sha256:bc72a8df40831ded821e3cbc79c318c21b44d6e51dff9fd89ace7a8249c5b462
+# Playwright 1.65.1's browsers (same version as @playwright/test), pinned by digest; image built 2026-11-13.
+IMAGE=mcr.microsoft.com/playwright@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
 
 if [[ ${BLACKBOX_KEEP:-} == 1 ]]; then blackbox/env/env.sh fresh; else blackbox/env/env.sh up; fi
 
