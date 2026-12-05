@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Solvo · Privacy</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 16px/1.55 system-ui, sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem; }
+    h1 { font-size: 1.5rem; }
+  </style>
+</head>
+<body>
+  <h1>Privacy</h1>
+  <!-- The operator's details are VITE_OPERATOR_NAME/_ADDRESS/_EMAIL from the build's .env file (see .env.example). -->
+  <p>This Solvo deployment is a private tool used only by %VITE_OPERATOR_NAME% (%VITE_OPERATOR_ADDRESS%) to prepare
+    and send their own invoices. Only the account <a href="mailto:%VITE_OPERATOR_EMAIL%">%VITE_OPERATOR_EMAIL%</a>
+    can sign in.</p>
+  <h2>Google data</h2>
+  <ul>
+    <li><strong>Sign-in</strong> uses your Google account's email address to check that it is the allowed account.</li>
+    <li><strong>Gmail</strong> (<code>gmail.send</code>): the app only sends emails that you approve: invoices to your
+      accountant and "invoice ready" notices to yourself. It cannot read your mailbox.</li>
+    <li><strong>Google Drive</strong> (<code>drive.file</code>): the app saves the invoice PDFs it creates into a folder it
+      creates. It cannot see any other files.</li>
+  </ul>
+  <p>The Google access token is stored encrypted and is used for nothing else. No data is sold, shared or used for
+    advertising. You can revoke access at any time at
+    <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
+  <p>Questions: <a href="mailto:%VITE_OPERATOR_EMAIL%">%VITE_OPERATOR_EMAIL%</a></p>
+</body>
+</html>

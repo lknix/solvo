@@ -1,0 +1,15 @@
+# Copy to terraform.tfvars (gitignored). `image` is passed in by scripts/deploy.sh.
+project_id    = "my-invoices-project"
+region        = "europe-west1"
+service       = "invoices"            # fixed after the first deploy
+allowed_email = "you@gmail.com"       # the one account that can sign in
+
+# Fill these in at steps 2 and 3 (deploying refuses to run without them):
+# supabase_url     = "https://<project-ref>.supabase.co"
+# google_client_id = "<project-number>-<id>.apps.googleusercontent.com"
+
+# domain = "invoices.example.com"      # step 6; the app's address becomes https://<domain>
+
+# picker_key_name  = null              # no Drive folder picker
+# grant_build_role = false             # the build account already has broader rights (e.g. Editor)
+# budget = { billing_account = "XXXXXX-XXXXXX-XXXXXX", amount = 5, currency = "EUR" }

@@ -1,0 +1,8 @@
+# grype settings for scripts/scan-image.sh. Every ignore says why; keep this list short.
+ignore:
+  # The distroless base ships Debian's OpenSSL library, but nothing loads it: Node is linked against its
+  # own OpenSSL (readelf -d /nodejs/bin/node lists no libssl), and the app has no native modules.
+  # Node's OpenSSL is covered by Node's own security releases, which the scan checks as `node`.
+  - package:
+      name: libssl3t64
+      type: deb

@@ -1,0 +1,35 @@
+# Uploaded to Cloud Build by `gcloud builds submit` (scripts/deploy.sh). Never ship secrets or local data.
+.gcloudignore
+.git
+.gitignore
+**/node_modules
+**/dist
+.dev-assets
+.dev-storage
+.superpowers
+supabase/.temp
+e2e
+test-results
+playwright-report
+docs
+coverage
+*.log
+blackbox/.state
+blackbox/report
+blackbox/test-results
+mise.local.toml
+infra
+.terraform/
+# Secrets and local settings never ship: every .env* except the two public web configs the build reads.
+.env*
+!.env.production
+!.env.blackbox
+deploy.env
+*.tfvars
+*.tfvars.json
+*.tfplan
+*.tfstate*
+*.pem
+*.key
+credentials*.json
+.scan

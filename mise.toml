@@ -1,0 +1,7 @@
+[tools]
+pnpm = "12.14.0"
+terraform = "1.17.2" # released 2026-11-11
+
+# With Podman instead of Docker, point the Supabase CLI at Podman's socket in an untracked mise.local.toml:
+#   [env]
+#   DOCKER_HOST = "unix://{{env.XDG_RUNTIME_DIR}}/podman/podman.sock"

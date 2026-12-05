@@ -1,0 +1,140 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Actions are pinned by commit; every pinned release was at least 10 days old when chosen (supply-chain rule).
+env:
+  SUPABASE_CLI: 2.121.0
+  # Supabase services the tests don't use
+  SUPABASE_SKIP: studio,imgproxy,storage-api,realtime,edge-runtime,logflare,vector,supavisor,postgres-meta
+
+jobs:
+  checks:
+    name: Lint, types, dead code, scripts, workflows, infrastructure, secrets, advisories
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # gitleaks scans the whole history
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm knip
+      - run: pnpm shellcheck
+      - run: pnpm actionlint
+      - run: pnpm zizmor # workflow security: injection, token permissions, credential persistence
+      - run: pnpm audit:prod # known vulnerabilities in what ships
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: 1.17.2 # same as mise.toml
+          terraform_wrapper: false
+      - run: pnpm terraform
+      - run: pnpm secrets
+
+  unit:
+    name: Unit and API tests (coverage gated)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
+        with:
+          version: ${{ env.SUPABASE_CLI }}
+      - run: supabase start -x "$SUPABASE_SKIP" # Postgres, plus Mailpit for the mail transport tests
+      - run: sudo apt-get install -y --no-install-recommends poppler-utils # pdftotext/pdfinfo for the PDF tests
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test:coverage
+
+  e2e:
+    name: End-to-end (dev stack, Chromium)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
+        with:
+          version: ${{ env.SUPABASE_CLI }}
+      - run: supabase start -x "$SUPABASE_SKIP"
+      - run: cp .env.example .env
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm e2e # starts the dev servers and resets the dev database itself
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: e2e-traces
+          path: test-results/
+          retention-days: 7
+
+  blackbox:
+    name: Black-box (production image, 5 browsers) and image scan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
+        with:
+          version: ${{ env.SUPABASE_CLI }}
+      - run: supabase start -x "$SUPABASE_SKIP"
+      - run: cp .env.example .env
+      - run: pnpm install --frozen-lockfile
+      - run: blackbox/run.sh
+        env:
+          CONTAINER_CLI: docker
+      # grype needs room for its vulnerability database: the browsers and Supabase are done by now
+      - name: Free disk space for the image scan
+        run: |
+          supabase stop --no-backup
+          docker images -q mcr.microsoft.com/playwright | xargs -r docker rmi -f
+          sudo rm -rf /usr/local/lib/android
+          df -h /
+      - run: scripts/scan-image.sh # the image that was just tested: fixable high/critical vulnerabilities fail
+        env:
+          CONTAINER_CLI: docker
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: blackbox-report
+          path: |
+            blackbox/report/
+            blackbox/test-results/
+          retention-days: 7

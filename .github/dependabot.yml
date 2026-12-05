@@ -1,0 +1,28 @@
+# Updates wait at least 10 days after a release (same rule as pnpm's minimumReleaseAge).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 10 }
+    groups:
+      dev-tools:
+        dependency-type: development
+      runtime:
+        dependency-type: production
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    cooldown: { default-days: 10 }
+  - package-ecosystem: terraform
+    directory: /infra
+    schedule: { interval: monthly }
+    cooldown: { default-days: 10 }
+  - package-ecosystem: docker
+    directory: /
+    schedule: { interval: monthly }
+    cooldown: { default-days: 10 }
+    # A new Node major is a deliberate move (build and distroless runtime together, plus .nvmrc)
+    ignore:
+      - dependency-name: node
+        update-types: [version-update:semver-major]

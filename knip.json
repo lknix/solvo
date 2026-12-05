@@ -1,0 +1,28 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "workspaces": {
+    ".": {
+      "entry": ["e2e/**/*.ts", "blackbox/**/*.{ts,mjs}"],
+      "project": ["e2e/**/*.ts", "blackbox/**/*.{ts,mjs}", "*.ts"]
+    },
+    "apps/api": {
+      "entry": ["src/db/{migrate-cli,reset,seed}.ts", "scripts/*.mjs", "test/**/*.ts"],
+      "project": ["src/**/*.ts", "test/**/*.ts"],
+      "ignoreDependencies": ["@react-pdf/renderer", "react"]
+    },
+    "apps/web": {
+      "entry": ["test/**/*.ts"],
+      "project": ["src/**/*.{ts,tsx}", "test/**/*.ts"],
+      "ignore": ["src/api-types.ts"],
+      "ignoreDependencies": ["tailwindcss"]
+    },
+    "packages/core": {
+      "project": ["src/**/*.ts", "test/**/*.ts"]
+    },
+    "packages/invoice-doc": {
+      "entry": ["scripts/*.ts", "test/**/*.{ts,tsx}"],
+      "project": ["src/**/*.{ts,tsx}", "scripts/*.ts", "test/**/*.{ts,tsx}"]
+    }
+  },
+  "ignoreBinaries": ["pdftotext", "pdfinfo", "terraform"]
+}

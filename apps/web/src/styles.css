@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --color-ink: #1d2130;
+  --color-muted: #6a7083;
+  --color-line: #e5e7ec;
+  --color-canvas: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-accent: #2f7d4f;
+  --color-accent-strong: #256641;
+  --color-draft-bg: #fff4d6;
+  --color-draft-fg: #7a5800;
+  --color-draft-line: #f1d48a;
+  --color-sent-bg: #def3e6;
+  --color-sent-fg: #22603a;
+  --color-fail-bg: #fde4e4;
+  --color-fail-fg: #9b2c2c;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+    --color-ink: #e8eaf0;
+    --color-muted: #9aa0b2;
+    --color-line: #2c3140;
+    --color-canvas: #14171f;
+    --color-surface: #1b1f29;
+    --color-accent: #3f9a64;
+    --color-accent-strong: #4fb077;
+    --color-draft-bg: #3a3017;
+    --color-draft-fg: #f2d38a;
+    --color-draft-line: #5c4c22;
+    --color-sent-bg: #1c3527;
+    --color-sent-fg: #8fd6a9;
+    --color-fail-bg: #3d1f22;
+    --color-fail-fg: #f3a5a5;
+  }
+  body {
+    @apply bg-canvas text-ink antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+}

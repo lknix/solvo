@@ -1,0 +1,33 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.blackbox
+!.env.example
+.superpowers/
+.vercel/
+supabase/.temp/
+coverage/
+*.log
+.dev-storage/
+.dev-assets/
+test-results/
+playwright-report/
+e2e/.auth/
+deploy.env
+!.env.production.example
+blackbox/.state
+blackbox/report
+blackbox/test-results
+
+# per-machine tool settings (e.g. the Podman socket)
+mise.local.toml
+
+# Terraform: local working files, state and per-deployment values
+infra/.terraform*/
+infra/*.tfstate*
+infra/*.tfvars
+infra/*.tfvars.json
+infra/*.tfplan
+infra/backend.hcl
+.scan

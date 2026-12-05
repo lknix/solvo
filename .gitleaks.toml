@@ -1,0 +1,10 @@
+# gitleaks config: the default rules, minus values that are public by design.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Supabase publishable keys (they ship in the web bundle) and the JWT secret every local `supabase start` uses"
+regexes = [
+  '''sb_publishable_[A-Za-z0-9_-]+''',
+  '''super-secret-jwt-token-with-at-least-32-characters-long''',
+]

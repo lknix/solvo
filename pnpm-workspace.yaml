@@ -1,0 +1,11 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Supply-chain rule: never install a version released < 10 days ago (minutes).
+minimumReleaseAge: 14400
+
+allowBuilds:
+  esbuild: true
+  # Hooks are installed by `pnpm prepare` (lefthook install), not by a postinstall script.
+  lefthook: false
