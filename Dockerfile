@@ -5,7 +5,7 @@
 # Bases pinned by digest, each at least 10 days old (supply-chain rule).
 
 # Build: Node 22.23.5 (released 2026-11-11), image built 2026-11-24.
-FROM node:22.23.5-bookworm-slim@sha256:d20a7b8b4184bf74fe77499b5460a3d69e582bc733d50287e40c3fe791764851 AS build
+FROM node:22.23.5-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb AS build
 # pnpm comes from Corepack, which checks it against the sha512 in package.json's packageManager.
 ENV PNPM_HOME=/pnpm PATH=/pnpm:$PATH CI=true COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 RUN corepack enable pnpm

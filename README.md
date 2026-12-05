@@ -3,6 +3,7 @@
 [![CI](https://github.com/lknix/solvo/actions/workflows/ci.yml/badge.svg)](https://github.com/lknix/solvo/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/lknix/solvo/actions/workflows/codeql.yml/badge.svg)](https://github.com/lknix/solvo/actions/workflows/codeql.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/lknix/solvo/badge)](https://scorecard.dev/viewer/?uri=github.com/lknix/solvo)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17531/badge)](https://www.bestpractices.dev/projects/17531)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Image: distroless, scanned](https://img.shields.io/badge/image-distroless%2C%20grype--scanned-2ea44f)
 ![Dependencies: ≥ 10 days old](https://img.shields.io/badge/dependencies-%E2%89%A5%2010%20days%20old-2ea44f)
