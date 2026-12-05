@@ -21,9 +21,10 @@ export function devStorage(dir: string, rootName = 'Invoices'): Storage & { list
       const folderId = place ? (place.yearFolders[String(year)] ?? join(place.folderId, String(year))) : join(rootName, String(year));
       const folder = inside(folderId);
       if (!folder) throw new Error(`Folder outside storage: ${folderId}`);
-      await mkdir(folder, { recursive: true });
+      if (basename(filename) !== filename) throw new Error(`Not a file name: ${filename}`);
+      await mkdir(folder, { recursive: true, mode: 0o700 });
       const path = join(folder, filename);
-      await writeFile(path, bytes);
+      await writeFile(path, bytes, { mode: 0o600 }); // only the owner can read invoice PDFs
       return { ref: `file://${path}`, yearFolderId: place ? folderId : undefined };
     },
 

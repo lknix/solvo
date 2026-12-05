@@ -6,10 +6,12 @@
 
 # Build: Node 22.23.5 (released 2026-11-11), image built 2026-11-24.
 FROM node:22.23.5-bookworm-slim@sha256:d20a7b8b4184bf74fe77499b5460a3d69e582bc733d50287e40c3fe791764851 AS build
-ENV PNPM_HOME=/pnpm PATH=/pnpm:$PATH CI=true
-RUN npm install -g pnpm@12.14.0 && npm cache clean --force
+# pnpm comes from Corepack, which checks it against the sha512 in package.json's packageManager.
+ENV PNPM_HOME=/pnpm PATH=/pnpm:$PATH CI=true COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+RUN corepack enable pnpm
 WORKDIR /src
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
+RUN corepack install
 COPY apps/api/package.json apps/api/
 COPY apps/web/package.json apps/web/
 COPY packages/core/package.json packages/core/

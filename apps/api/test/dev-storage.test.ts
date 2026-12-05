@@ -1,4 +1,4 @@
-import { mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, stat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -40,6 +40,13 @@ describe('devStorage', () => {
     for (const folderId of ['..', '../elsewhere', '/etc']) {
       await expect(s.put(2026, 'x.pdf', pdf, { folderId, yearFolders: { '2026': folderId } })).rejects.toThrow(/outside storage/);
     }
+  });
+
+  it('takes a bare file name only, and keeps the PDF readable by its owner alone', async () => {
+    const s = devStorage(dir);
+    for (const name of ['../x.pdf', 'sub/x.pdf']) await expect(s.put(2026, name, pdf)).rejects.toThrow(/Not a file name/);
+    await s.put(2026, 'e.pdf', pdf);
+    expect((await stat(join(dir, 'Invoices/2026/e.pdf'))).mode & 0o777).toBe(0o600);
   });
 
   it('describes folders like Drive does, and nothing outside its directory', async () => {

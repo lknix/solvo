@@ -133,7 +133,7 @@ test('UX-4 reloading any page keeps you where you were', async ({ page }) => {
     await page.goto(path);
     const heading = await page.getByRole('heading', { level: 1 }).textContent();
     await page.reload();
-    await expect(page).toHaveURL(new RegExp(`${path.replace(/[/]/g, '\\/')}$`));
+    await expect(page).toHaveURL(new RegExp(`${path.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}$`));
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading!);
   }
 });
