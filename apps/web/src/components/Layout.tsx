@@ -52,21 +52,8 @@ export function Layout() {
       <header className="sticky top-0 z-30 border-b border-line bg-surface/85 backdrop-blur">
         {/* phones: logo + actions on the first row, the four sections as equal tabs on the second */}
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-1 px-4 py-2 sm:h-14 sm:flex-nowrap sm:px-6 sm:py-0">
-          <Link to="/" className="flex items-center gap-2 font-semibold tracking-tight">
-            <span className="grid size-7 place-items-center rounded-md bg-ink text-surface">
-              <svg
-                aria-hidden="true"
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.6"
-                strokeLinecap="round"
-              >
-                <path d="M6 6h12M6 12h12M6 18h7" />
-              </svg>
-            </span>
+          <Link to="/" aria-label="Solvo" className="flex items-center gap-2 font-semibold tracking-tight">
+            <img src="/favicon.svg" alt="Solvo" className="size-7" />
             <span className="hidden sm:inline">Solvo</span>
           </Link>
           <nav className="order-last grid w-full grid-cols-4 gap-1 text-sm sm:order-none sm:flex sm:w-auto">
