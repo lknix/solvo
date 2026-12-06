@@ -154,3 +154,21 @@ test('UX-6 the privacy page names the operator and their contact, with nothing l
   await expect(page.getByRole('link', { name: 'owner@example.com' }).first()).toHaveAttribute('href', 'mailto:owner@example.com');
   expect(await page.content()).not.toContain('%VITE_');
 });
+
+test('UX-7 the tab and home-screen icons are the Solvo icon, and the logo leads home @once', async ({ page, request }) => {
+  await page.goto('/settings');
+  for (const [rel, type] of [
+    ['icon', 'image/svg+xml'],
+    ['apple-touch-icon', 'image/png'],
+  ]) {
+    const href = await page.locator(`link[rel="${rel}"]`).getAttribute('href');
+    const res = await request.get(new URL(href!, page.url()).href);
+    expect(res.status(), rel).toBe(200);
+    expect(res.headers()['content-type'], rel).toBe(type);
+  }
+  const logo = page.getByRole('link', { name: 'Solvo' });
+  await expect(logo.locator('img')).toHaveJSProperty('complete', true);
+  expect(await logo.locator('img').evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  await logo.click();
+  await expect(page).toHaveURL(/\/$/);
+});

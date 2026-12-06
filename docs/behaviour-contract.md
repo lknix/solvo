@@ -164,6 +164,7 @@ Never the database, logs or source code.
 | UX-4    | Reloading any page keeps you where you were                                                 |                           |
 | UX-5 📱 | Pages load in under 3 seconds on a phone connection                                         |                           |
 | UX-6    | The privacy page (Google checks it) names the operator, their address and contact email     | show placeholders         |
+| UX-7    | The browser tab and home-screen bookmarks show the Solvo icon; the logo leads home          | show a broken image       |
 
 ---
 

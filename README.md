@@ -1,3 +1,5 @@
+<img src="apps/web/public/favicon.svg" alt="" width="64" height="64">
+
 # Solvo
 
 [![CI](https://github.com/lknix/solvo/actions/workflows/ci.yml/badge.svg)](https://github.com/lknix/solvo/actions/workflows/ci.yml)
