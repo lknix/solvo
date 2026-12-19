@@ -36,14 +36,14 @@
     "screenshots": "playwright test -c docs/screenshots/screenshots.config.ts"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.9",
-    "@playwright/test": "^1.65.1",
-    "@types/node": "^26.6.10",
+    "@biomejs/biome": "^2.6.10",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
     "@vitest/coverage-v8": "^5.1.2",
-    "knip": "^6.48.0",
-    "lefthook": "^2.2.3",
+    "knip": "^6.55.0",
+    "lefthook": "^2.3.2",
     "pdfjs-dist": "6.5.438",
-    "supabase": "^3.4.0",
+    "supabase": "^3.5.0",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
